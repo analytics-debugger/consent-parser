@@ -36,7 +36,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Create GitHub release
-        run: gh release create "$GITHUB_REF_NAME" --generate-notes $PRERELEASE dist/index.iife.js dist/index.iife.min.js
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes $PRERELEASE dist/consent-string.js dist/consent-string.min.js dist/consent-string.es5.js dist/consent-string.es5.min.js
         env:
           GH_TOKEN: ${{ github.token }}
           PRERELEASE: ${{ contains(github.ref_name, '-') && '--prerelease' || '' }}

@@ -21,13 +21,24 @@ Ships as ESM and CommonJS with TypeScript types, plus a browser build. No depend
 Load the IIFE build with a `<script>` tag and use the `ConsentString` global:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@analytics-debugger/consent-string/dist/index.iife.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@analytics-debugger/consent-string/dist/consent-string.min.js"></script>
 <script>
   const consent = ConsentString.decode("13l3l3R2l5l1");
 </script>
 ```
 
-`dist/index.iife.js` is the same build, not minified.
+For older browsers such as Internet Explorer 11, use the ES5 build, which has the same API:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@analytics-debugger/consent-string/dist/consent-string.es5.min.js"></script>
+```
+
+| File | Browsers | Minified |
+| --- | --- | --- |
+| `dist/consent-string.min.js` | Modern | Yes |
+| `dist/consent-string.js` | Modern | No |
+| `dist/consent-string.es5.min.js` | ES5, including IE11 | Yes |
+| `dist/consent-string.es5.js` | ES5, including IE11 | No |
 
 ## Usage
 
@@ -182,10 +193,12 @@ Every position and bit offset is defined in [`src/definitions.ts`](src/definitio
 ```sh
 npm install
 npm test        # run the tests
-npm run build   # build dist/: ESM, CJS, types, and the IIFE builds
+npm run build   # build dist/: ESM, CJS, types, and the browser builds
 ```
 
-The builds are configured in [`vite.config.ts`](vite.config.ts). The source is four files:
+The builds are configured in [`vite.config.ts`](vite.config.ts). [`scripts/build-es5.mjs`](scripts/build-es5.mjs) then compiles the browser build to ES5 with SWC. The build fails if the ES5 output contains newer syntax, relies on functions ES5 doesn't have, or adds any global besides `ConsentString`. Because of that, the source sticks to plain loops, `indexOf` and objects instead of `Set`, `find` or `Object.fromEntries`.
+
+The source is four files:
 
 - [`src/definitions.ts`](src/definitions.ts): every position, bit field and code in the string, plus the precedence rule
 - [`src/types.ts`](src/types.ts): the types

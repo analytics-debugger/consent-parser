@@ -30,7 +30,9 @@ export function readState(value: number, offset: number): ConsentState | undefin
 }
 
 export function mapConsentTypes<T>(build: (type: ConsentType) => T): Record<ConsentType, T> {
-  return Object.fromEntries(definitions.CONSENT_TYPES.map((type) => [type, build(type)])) as Record<ConsentType, T>;
+  const result = {} as Record<ConsentType, T>;
+  for (const type of definitions.CONSENT_TYPES) result[type] = build(type);
+  return result;
 }
 
 export function toGranted(state: ConsentState | undefined): boolean | undefined {

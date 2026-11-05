@@ -72,15 +72,17 @@ export function decode(gcd: string): DecodedGcd {
   });
 
   const effective = mapConsentTypes((type) => {
-    const seen = new Set<ConsentType>([type]);
+    const seen: ConsentType[] = [type];
     let decider = type;
-    for (let parent = stored[decider].delegatedTo; parent && parent !== "other" && !seen.has(parent); parent = stored[decider].delegatedTo) {
-      seen.add(parent);
+    for (let parent = stored[decider].delegatedTo; parent && parent !== "other" && seen.indexOf(parent) < 0; parent = stored[decider].delegatedTo) {
+      seen.push(parent);
       decider = parent;
     }
     const { values } = stored[decider];
-    const source = definitions.CONSENT_SOURCE_PRECEDENCE.find((key) => values[key] !== undefined);
-    return source && values[source];
+    for (const source of definitions.CONSENT_SOURCE_PRECEDENCE) {
+      if (values[source] !== undefined) return values[source];
+    }
+    return undefined;
   });
 
   const scoped = mapConsentTypes((type) => definitions.STATE_BY_CODE[readField(chars, definitions.CONTAINER_SCOPED_DEFAULT_FIELDS[type])]);
