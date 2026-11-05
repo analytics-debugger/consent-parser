@@ -1,0 +1,57 @@
+{
+  "name": "@analytics-debugger/consent-string",
+  "version": "0.0.1",
+  "description": "Decode Google's gcd consent parameter into the effective consent of each type",
+  "main": "./dist/index.cjs",
+  "scripts": {
+    "build": "vp pack",
+    "test": "vp test run",
+    "check": "vp check",
+    "typecheck": "tsc -p .",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "consent-mode",
+    "consent-mode-v2",
+    "gcd",
+    "google-tag",
+    "ga4"
+  ],
+  "author": "David Vallejo",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vite-plus": "^1.5.0"
+  },
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/index.iife.min.js",
+  "jsdelivr": "./dist/index.iife.min.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/analytics-debugger/consent-string.git"
+  },
+  "homepage": "https://github.com/analytics-debugger/consent-string#readme",
+  "bugs": {
+    "url": "https://github.com/analytics-debugger/consent-string/issues"
+  }
+}
